@@ -1,0 +1,73 @@
+/* Frontoffice shared styles for intervention pages */
+/* Table/list styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+}
+th {
+    background-color: rgba(255,255,255,0.03);
+    color: #dbeafe;
+}
+body { background: #0b1120; color: #e6eef6; font-family: "Segoe UI", Arial, sans-serif; }
+a { color: #9bd1ff; }
+
+/* Use Inter if available */
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+/* Buttons */
+.btn-primary, .btn-primary:hover { background: linear-gradient(90deg,#60a5fa,#2563eb); border:0 }
+.btn-outline { border:1px solid rgba(255,255,255,0.12); }
+
+/* Floating action button */
+.fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width:56px;
+    height:56px;
+    border-radius: 999px;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg,#06b6d4,#2563eb);
+    color:#fff; font-size:22px; box-shadow:0 12px 30px rgba(2,6,23,0.6);
+    text-decoration:none; z-index:60;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.fab:hover{ transform: translateY(-4px); box-shadow:0 20px 40px rgba(2,6,23,0.7); }
+
+/* Card/feature tweaks */
+.feature-card { transition: transform .18s ease, box-shadow .18s ease; }
+.feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,6,23,0.6); }
+
+/* Hero intro animation */
+.fade-in-up { animation: fadeUp .6s ease both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+/* Subtle stats count animation */
+.stat-value { transition: transform .3s ease; }
+.stat-value:hover { transform: scale(1.06); }
+
+
+/* Form styles used in add/edit */
+form.intervention-form {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 18px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 8px;
+}
+form.intervention-form label{ display:block; margin-top:10px; font-weight:600; color:#e6eef6 }
+form.intervention-form input, form.intervention-form textarea, form.intervention-form select {
+    width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit; box-sizing:border-box
+}
+form.intervention-form button{
+    margin-top:16px; padding:10px 14px; width:100%; border-radius:8px; background:#2563eb; color:#fff; border:0; cursor:pointer; font-weight:600
+}
+
+/* Small helpers */
+.center { text-align:center }

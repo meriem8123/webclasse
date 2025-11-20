@@ -1,0 +1,83 @@
+/* Backoffice dark dashboard basic styles */
+:root{
+    --bo-bg: #0f1724;
+    --bo-card: #0b1420;
+    --bo-accent: #6ee7b7;
+    --bo-muted: #9aa9b3;
+    --bo-primary: #2563eb;
+}
+body {
+    background: var(--bo-bg);
+    color: #e6eef6;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+.bo-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+.bo-card h1, .bo-card h3 { color: #f8fafc; }
+.bo-card p.text-muted{ color: var(--bo-muted); }
+.bo-table{
+    width:100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+.bo-table thead th{
+    text-align:left;
+    padding: 10px 12px;
+    font-weight:600;
+    color: #cfe9ff;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.bo-table tbody td{
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+    color: #d9eefb;
+}
+.btn-primary{ background: var(--bo-primary); border-color: rgba(255,255,255,0.05); }
+.btn-warning{ background: #f59e0b; color:#0b1220; }
+.btn-danger{ background: #ef4444; }
+.btn-sm{ padding:4px 8px; border-radius:6px; color:#fff; text-decoration:none; display:inline-block }
+.d-flex{ display:flex }
+.justify-content-between{ justify-content:space-between }
+.align-items-center{ align-items:center }
+.mb-3{ margin-bottom:12px }
+.container-fluid{ padding:20px }
+
+/* Small responsive tweaks */
+@media (max-width: 800px){
+    .bo-table thead{ display:none }
+    .bo-table tbody td{ display:block; width:100% }
+    .bo-table tbody tr{ margin-bottom:12px; display:block; }
+}
+:root{
+  --bg:#0f1724;
+  --panel:#0b1624;
+  --accent:#0ea5a5;
+  --muted:#94a3b8;
+  --card:#0b2233;
+  --text:#e6eef6;
+}
+body.be-backoffice{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  margin:0;
+}
+.bo-sidebar{
+  position:fixed;left:0;top:0;width:220px;height:100vh;background:linear-gradient(180deg,#071026 0%,#081426 100%);padding:24px;color:var(--text);
+}
+.bo-brand{font-weight:700;margin-bottom:18px}
+.bo-sidebar nav ul{list-style:none;padding:0}
+.bo-sidebar nav ul li{margin:12px 0}
+.bo-sidebar nav ul li a{color:var(--muted);text-decoration:none}
+.bo-main{margin-left:240px;padding:24px}
+.bo-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bo-footer{text-align:center;padding:18px;color:var(--muted);margin-top:30px}
+.bo-card{background:var(--card);padding:18px;border-radius:10px;margin-bottom:16px}
+.bo-table{width:100%;border-collapse:collapse}
+.bo-table th,.bo-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.bo-table thead th{color:var(--muted);font-weight:600}

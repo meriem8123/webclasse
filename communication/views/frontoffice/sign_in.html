@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>VoiceCitoyen - Formulaire d'inscription</title>
+
+  <!-- Police moderne utilisée dans votre template -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="controle.js"></script>
+
+  <style>
+
+    :root {
+      --bleu-bg: #0d1b48;
+      --bleu-light: #1d3fa6;
+      --bleu-gradient: linear-gradient(135deg, #0d1b48, #1d3fa6);
+      --text-light: #f5f7fa;
+      --text-muted: #c9d3e8;
+      --button-bg: #ffffff;
+      --button-text: #0d1b48;
+      --button-hover-bg: #e6eaff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bleu-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: #dce5ff;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 35px;
+      width: 400px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+
+    label {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #5f77d4;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      transition: 0.3s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    input[type="submit"] {
+      background: var(--button-bg);
+      color: var(--button-text);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px;
+      transition: 0.3s;
+      border-radius: 50px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+      background: var(--button-hover-bg);
+    }
+
+    /* Bouton lien vers login */
+    .login-link {
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 50px;
+      border: 1px solid white;
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .login-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>VoiceCitoyen</h1>
+  <h2>Formulaire d'inscription</h2>
+
+  <form class="form-container" action="" method="post" onsubmit="return validerFormulaire()">
+
+    <label for="id_membre">ID Membre :</label>
+    <input type="text" id="id_membre" name="id_membre">
+
+    <label for="nom">Nom :</label>
+    <input type="text" id="nom" name="nom">
+
+    <label for="prenom">Prénom :</label>
+    <input type="text" id="prenom" name="prenom">
+
+    <label for="email">Email :</label>
+    <input type="email" id="email" name="email">
+
+    <label for="password">Mot de passe :</label>
+    <input type="password" id="password" name="password">
+
+    <label for="tel">Téléphone :</label>
+    <input type="tel" id="tel" name="tel">
+
+    <label for="date">Date d'inscription :</label>
+    <input type="date" id="date" name="date">
+
+    <label for="statut">Statut :</label>
+    <select id="statut" name="statut">
+      <option value="">-- Sélectionner --</option>
+      <option value="actif">Actif</option>
+      <option value="inactif">Inactif</option>
+    </select>
+
+    <input type="submit" value="S'inscrire">
+
+    <a href="log_in.html" class="login-link">Déjà un compte ? Connexion</a>
+
+  </form>
+
+</body>
+</html>

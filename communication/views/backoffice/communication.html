@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backoffice – Module de communication</title>
+
+  <!-- Bootstrap 5 (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Styles custom -->
+  <style>
+    :root {
+      --bg-main: #050b1a;
+      --bg-card: #0f172a;
+      --bg-card-soft: #111827;
+      --primary: #365cf5;
+      --success: #16a34a;
+      --danger: #ef4444;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top left, #1d2b64, #050b1a);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #020617;
+      border-right: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 1.5rem 1rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d4ed8, #2563eb, #22c55e);
+    }
+
+    .sidebar-title span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .nav-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.6rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    .sidebar-link.active,
+    .sidebar-link:hover {
+      background: rgba(55, 65, 81, 0.7);
+      color: #f9fafb;
+      transform: translateX(2px);
+    }
+
+    .icon-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      background: radial-gradient(circle at 30% 0, #facc15, #f97316);
+    }
+
+    .icon-pill.green {
+      background: radial-gradient(circle at 30% 0, #22c55e, #16a34a);
+    }
+
+    .icon-pill.blue {
+      background: radial-gradient(circle at 30% 0, #38bdf8, #1d4ed8);
+    }
+
+    .icon-pill.pink {
+      background: radial-gradient(circle at 30% 0, #f472b6, #ec4899);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding-top: 0.75rem;
+    }
+
+    /* Main wrapper */
+    .main-wrapper {
+      margin-left: 260px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .app-header {
+      padding: 0.9rem 1.75rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.85)
+      );
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .badge-pill {
+      background: rgba(31, 41, 55, 0.9);
+      border-radius: 999px;
+      padding: 0.25rem 0.8rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .search-input {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.35rem 0.9rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      width: 230px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Content */
+    .content {
+      padding: 1.5rem 1.75rem 2.5rem;
+    }
+
+    .hero-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card-soft {
+      background: var(--bg-card);
+      border-radius: 1rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+    }
+
+    .kpi-card {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background: radial-gradient(circle at 30% 0, #22c55e, #16a34a);
+    }
+
+    .kpi-icon.blue {
+      background: radial-gradient(circle at 30% 0, #38bdf8, #1d4ed8);
+    }
+
+    .kpi-icon.pink {
+      background: radial-gradient(circle at 30% 0, #f472b6, #ec4899);
+    }
+
+    .kpi-icon.orange {
+      background: radial-gradient(circle at 30% 0, #f97316, #ea580c);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.09em;
+      margin-bottom: 0.1rem;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .kpi-trend {
+      font-size: 0.8rem;
+    }
+
+    .kpi-trend.text-success {
+      color: #4ade80 !important;
+    }
+
+    .kpi-trend.text-danger {
+      color: #f97373 !important;
+    }
+
+    /* Tables */
+    .table-dark-custom {
+      --bs-table-bg: transparent;
+      --bs-table-border-color: rgba(55, 65, 81, 0.7);
+      --bs-table-striped-bg: rgba(17, 24, 39, 0.9);
+      --bs-table-striped-color: var(--text-main);
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+
+    .table-dark-custom thead th {
+      border-bottom-color: rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .status-pill {
+      padding: 0.17rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .status-green {
+      background: rgba(34, 197, 94, 0.18);
+      color: #bbf7d0;
+    }
+
+    .status-yellow {
+      background: rgba(234, 179, 8, 0.18);
+      color: #facc15;
+    }
+
+    .status-red {
+      background: rgba(248, 113, 113, 0.18);
+      color: #fecaca;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    @media (max-width: 992px) {
+      .sidebar {
+        display: none;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+    }
+        .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(96, 165, 250, 0.8);
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(96, 165, 250, 0.8);
+      background: #020617;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .profile-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .profile-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">
+      <span>TechFlow</span>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Module de communication</div>
+      <ul class="sidebar-nav">
+        <li>
+          <a href="#" class="sidebar-link active">
+            <span class="icon-pill blue">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link">
+            <span class="icon-pill">💬</span>
+            <span>Forums</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link">
+            <span class="icon-pill green">⚡</span>
+            <span>Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link">
+            <span class="icon-pill pink">📢</span>
+            <span>Annonces publiques</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link">
+            <span class="icon-pill orange">🔔</span>
+            <span>Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link">
+            <span class="icon-pill">🛡️</span>
+            <span>Modération & signalements</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link">
+            <span class="icon-pill blue">👥</span>
+            <span>Utilisateurs</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      Module de communication<br />
+      <span class="text-secondary">Forums · Messages · Notifications</span>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    <!-- HEADER -->
+    <header class="app-header d-flex justify-content-between align-items-center">
+  <!-- Gauche : logo + titre -->
+  <div class="logo-box">
+    <div class="logo-circle">
+      <!-- 👉 mets ici ton logo -->
+      <img src="logosite.png" alt="Logo EspritBook">
+    </div>
+    <div>
+      <div class="header-title">Dashboard – Module de communication</div>
+      <div class="badge-pill mt-1">
+        Vue globale des forums, messages, annonces et notifications
+      </div>
+    </div>
+  </div>
+
+  <!-- Droite : recherche + profil -->
+  <div class="d-flex align-items-center gap-3">
+    <div class="d-none d-md-flex align-items-center">
+      <input class="search-input" placeholder="Rechercher un message, un forum..." />
+    </div>
+
+    <div class="profile-mini">
+      <div class="profile-avatar">
+        <!-- 👉 mets ici ta photo -->
+        <img src="ay.png.jpg" alt="Ayoub Chaachou">
+      </div>
+      <div class="profile-text">
+        <div class="profile-name">Ayoub Chaachou</div>
+        <div class="profile-role">Administrateur</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- Hero -->
+      <section class="mb-4">
+        <h1 class="hero-title">Suivez l’activité de votre communauté en temps réel</h1>
+        <p class="hero-subtitle">
+          Nombre de messages, forums actifs, annonces épinglées et signalements en un seul coup d’œil.
+        </p>
+      </section>
+
+      <!-- KPIs -->
+      <section class="mb-4">
+        <div class="row g-3">
+          <div class="col-md-3 col-sm-6">
+            <div class="card-soft">
+              <div class="kpi-card">
+                <div class="kpi-icon blue">💬</div>
+                <div>
+                  <div class="kpi-label">Forums actifs</div>
+                  <div class="kpi-value">12</div>
+                  <div class="kpi-trend text-success">+2 cette semaine</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card-soft">
+              <div class="kpi-card">
+                <div class="kpi-icon green">⚡</div>
+                <div>
+                  <div class="kpi-label">Messages aujourd’hui</div>
+                  <div class="kpi-value">248</div>
+                  <div class="kpi-trend text-success">+18% vs hier</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card-soft">
+              <div class="kpi-card">
+                <div class="kpi-icon pink">📢</div>
+                <div>
+                  <div class="kpi-label">Annonces actives</div>
+                  <div class="kpi-value">5</div>
+                  <div class="kpi-trend text-success">2 nouvelles</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card-soft">
+              <div class="kpi-card">
+                <div class="kpi-icon orange">🛡️</div>
+                <div>
+                  <div class="kpi-label">Signalements ouverts</div>
+                  <div class="kpi-value">3</div>
+                  <div class="kpi-trend text-danger">À traiter rapidement</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Graph + forums -->
+      <section class="mb-4">
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="card-soft h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <h6 class="mb-1">Messages par jour</h6>
+                  <small class="text-secondary">Nombre de messages postés cette semaine.</small>
+                </div>
+              </div>
+              <canvas id="messagesChart" style="width:100%;height:320px;"></canvas>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-soft h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <h6 class="mb-1">Derniers forums créés</h6>
+                  <small class="text-secondary">Les 4 derniers forums ouverts sur la plateforme.</small>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-dark-custom table-striped align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Titre</th>
+                      <th>Créateur</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Annonces générales</td>
+                      <td>Admin</td>
+                      <td>12/11/2025</td>
+                    </tr>
+                    <tr>
+                      <td>Support technique</td>
+                      <td>Ayoub</td>
+                      <td>10/11/2025</td>
+                    </tr>
+                    <tr>
+                      <td>Idées &amp; Feedback</td>
+                      <td>Maram</td>
+                      <td>09/11/2025</td>
+                    </tr>
+                    <tr>
+                      <td>Groupe 4 – Projet Web</td>
+                      <td>EspritBook</td>
+                      <td>08/11/2025</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Derniers messages -->
+      <section>
+        <div class="card-soft">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <h6 class="mb-1">Derniers messages</h6>
+              <small class="text-secondary">
+                Aperçu des derniers messages postés sur les différents forums.
+              </small>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-dark-custom table-striped align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Auteur</th>
+                  <th>Forum</th>
+                  <th>Contenu</th>
+                  <th>Date d’envoi</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#154</td>
+                  <td>Ayoub</td>
+                  <td>Support technique</td>
+                  <td>Erreur 500 lors de l’ajout d’un livre…</td>
+                  <td>13/11/2025 10:32</td>
+                  <td><span class="status-pill status-green">Visible</span></td>
+                </tr>
+                <tr>
+                  <td>#153</td>
+                  <td>Maram</td>
+                  <td>Idées &amp; Feedback</td>
+                  <td>On peut ajouter un mode sombre pour…</td>
+                  <td>13/11/2025 09:15</td>
+                  <td><span class="status-pill status-green">Visible</span></td>
+                </tr>
+                <tr>
+                  <td>#152</td>
+                  <td>Admin</td>
+                  <td>Annonces générales</td>
+                  <td>Maintenance prévue ce soir à 22h…</td>
+                  <td>12/11/2025 21:00</td>
+                  <td><span class="status-pill status-yellow">Épinglé</span></td>
+                </tr>
+                <tr>
+                  <td>#151</td>
+                  <td>Invité</td>
+                  <td>Support technique</td>
+                  <td>Merci, le problème est résolu !</td>
+                  <td>12/11/2025 16:48</td>
+                  <td><span class="status-pill status-red">Clôturé</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer d-flex justify-content-between">
+      <span>EspritBook – Backoffice du module de communication</span>
+      <span>Forums · Messagerie · Notifications</span>
+    </footer>
+  </div>
+
+  <!-- JS (Bootstrap + Chart.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    // Graphique Messages / jour
+    const ctx = document.getElementById("messagesChart");
+    const messagesChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+        datasets: [
+          {
+            label: "Messages",
+            data: [120, 180, 150, 200, 230, 190, 160],
+            borderColor: "#60a5fa",
+            backgroundColor: "rgba(96,165,250,0.12)",
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 4,
+            pointBackgroundColor: "#93c5fd",
+            pointBorderColor: "#111827",
+            pointBorderWidth: 2
+          }
+        ]
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#020617",
+            borderColor: "rgba(148,163,184,0.5)",
+            borderWidth: 1,
+            titleColor: "#e5e7eb",
+            bodyColor: "#f9fafb",
+            displayColors: false,
+            padding: 10
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: "rgba(30,64,175,0.3)" },
+            ticks: { color: "#e5e7eb" }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: "#e5e7eb" }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
